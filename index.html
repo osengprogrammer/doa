@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kumpulan Hizib - Gaya Quran NU Online</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Scheherazade+New:wght@400;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #f3f5f4;
+            color: #1e2923;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        /* Container Responsif Mobile & Desktop */
+        .app-container {
+            max-width: 760px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Header Navigasi Cepat */
+        .top-nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: #0f764a;
+            padding: 10px 14px;
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            white-space: nowrap;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+        }
+        .top-nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background-color: rgba(255, 255, 255, 0.14);
+            transition: background 0.2s;
+        }
+        .top-nav a:hover, .top-nav a:active {
+            background-color: #ffffff;
+            color: #0f764a;
+        }
+
+        /* Banner Kepala Hizib Ala NU Online */
+        .hizib-header {
+            background: linear-gradient(135deg, #0b5e3a 0%, #128252 100%);
+            color: #ffffff;
+            padding: 26px 20px;
+            text-align: center;
+            border-bottom: 4px solid #d4af37;
+        }
+        .hizib-header .arab-title {
+            font-family: 'Amiri Quran', serif;
+            font-size: 32px;
+            margin: 0 0 6px 0;
+            color: #ffffff;
+            line-height: 1.5;
+        }
+        .hizib-header h1 {
+            font-size: 20px;
+            font-weight: 700;
+            margin: 0 0 4px 0;
+            letter-spacing: 0.3px;
+        }
+        .hizib-header p {
+            font-size: 13px;
+            margin: 0;
+            color: #d1fae5;
+        }
+
+        /* Basmalah */
+        .basmalah-box {
+            text-align: center;
+            padding: 20px 16px 14px 16px;
+            border-bottom: 1px solid #e5ebe8;
+            background-color: #fafcfb;
+        }
+        .basmalah-box span {
+            font-family: 'Amiri Quran', 'Scheherazade New', serif;
+            font-size: 28px;
+            color: #111827;
+        }
+
+        /* Baris Per Bait (Style Quran.nu.or.id) */
+        .verse-card {
+            padding: 22px 18px;
+            border-bottom: 1px solid #e6ece9;
+            background-color: #ffffff;
+        }
+        /* Warna selang-seling lembut seperti NU Online */
+        .verse-card:nth-child(even) {
+            background-color: #f8fbf9;
+        }
+
+        /* Baris Atas: Nomor & Badge */
+        .verse-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+        .verse-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #e6f4ed;
+            color: #0f764a;
+            border: 1px solid #b7e1cd;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 3px 11px;
+            border-radius: 16px;
+        }
+
+        /* Teks Arab Besar & Lega di Layar HP */
+        .verse-arabic {
+            font-family: 'Amiri Quran', 'Scheherazade New', serif;
+            font-size: 29px;
+            line-height: 2.35;
+            direction: rtl;
+            text-align: right;
+            color: #111827;
+            margin: 0 0 16px 0;
+            word-spacing: 2px;
+        }
+        .end-ayah {
+            display: inline-block;
+            font-family: 'Amiri Quran', serif;
+            font-size: 21px;
+            color: #0f764a;
+            margin-right: 6px;
+        }
+
+        /* Transliterasi Latin */
+        .verse-latin {
+            font-size: 14.5px;
+            font-style: italic;
+            font-weight: 500;
+            color: #0f764a;
+            line-height: 1.65;
+            margin: 0 0 10px 0;
+            text-align: left;
+        }
+
+        /* Terjemahan Indonesia */
+        .verse-indo {
+            font-size: 14.5px;
+            font-weight: 400;
+            color: #374151;
+            line-height: 1.7;
+            margin: 0;
+            text-align: left;
+        }
+
+        /* Pemisah Antar Hizib */
+        .section-spacer {
+            height: 24px;
+            background-color: #eef2f0;
+            border-top: 1px solid #dce3df;
+            border-bottom: 1px solid #dce3df;
+        }
+
+        @media (min-width: 600px) {
+            .verse-card {
+                padding: 26px 28px;
+            }
+            .verse-arabic {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- Menu Lompat Cepat di Atas Layar HP -->
+    <nav class="top-nav">
+        <a href="#nashar">1. Hizib Nashar</a>
+        <a href="#sakran">2. Hizib Sakran</a>
+        <a href="#bahr">3. Hizib Bahr</a>
+        <a href="#barqi">4. Hizib Barqi</a>
+    </nav>
+
+    <!-- ========================================== -->
+    <!-- 1. HIZIB NASHAR                            -->
+    <!-- ========================================== -->
+    <section id="nashar">
+        <div class="hizib-header">
+            <div class="arab-title">حِزْبُ النَّصْرِ لِلشَّاذِلِيِّ</div>
+            <h1>Hizib Nashar</h1>
+            <p>Syekh Abul Hasan asy-Syadzili • Wirid Perlindungan & Pertolongan</p>
+        </div>
+
+        <div class="basmalah-box">
+            <span>بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ</span>
+        </div>
+
+        <div class="verse-card">
+            <div class="verse-meta"><span class="verse-badge">Bait 1</span></div>
+            <p class="verse-arabic">اَللّٰهُمَّ بِسَطْوَةِ جَبَرُوْتِ قَهْرِكَ، وَبِسُرْعَةِ إِغَاثَةِ نَصْرِكَ، وَبِغِيْرَتِكَ لِانْتِهَاكِ حُرُمَاتِكَ، وَبِحِمَايَتِكَ لِمَنِ احْتَمَى بِاٰيَاتِكَ <span class="end-ayah">۝١</span></p>
+            <p class="verse-latin">Allâhumma bisathwati jabarûti qahrika, wa bisur`ati ighâtsati nashrika, wa bighîratika lintihâki ḫurumâtika, wa biḫimâyatika limaniḫtama biâyâtika.</p>
+            <p class="verse-indo">Ya Allah, dengan perantara kekuatan kekuasaan penaklukan-Mu, dengan wasilah kecepatan datangnya pertolongan-Mu, dengan melalui kecemburuan-Mu bagi pelanggaran terhadap larangan-larangan-Mu, dan dengan penjagaan-Mu terhadap orang yang memohon perlindungan dengan ayat-ayat-Mu.</p>
+        </div>
+
+        <div class="verse-card">
+            <div class="verse-meta"><span class="verse-badge">Bait 2</span></div>
+            <p class="verse-arabic">أَسْأَلُكَ يَا اللهُ يَا اللهُ يَا اللهُ يَا سَمِيْعُ يَا قَرِيْبُ يَا مُجِيْبُ يَا سَرِيْعُ يَا مُنْتَقِمُ يَا شَدِيْدَ الْبَطْشِ يَا جَبَّارُ يَا قَهَّارُ يَا مَنْ لَا يُعْجِزُهُ قَهْرُ الْجَبَابِرَةِ، وَلَا يَعْظُمُ عَلَيْهِ هَلَاكُ الْمُتَمَرِّدِيْنَ، مِنَ الْمُلُوْكِ الْأَكَاسِرَةِ، أَنْ تَجْعَلَ كَيْدَ مَنْ كَادَنِي فِيْ نَحْرِهِ، وَمَكْرَ مَنْ مَكَرَ بِيْ عَائِدًا عَلَيْهِ، وَحُفْرَةَ مَنْ حَفَرَلِيْ وَاقِعًا فِيْهَا، وَمَنْ نَصَبَ لِيْ شَبَكَةَ الْخِدَاعِ، اِجْعَلْهُ يَاسَيِّدِيْ مُسَاقًا إِلَيْهَا، وَمُصَادًا فِيْهَا وَأَسِيْرًا لَدَيْهَا <span class="end-ayah">۝٢</span></p>
+            <p class="verse-latin">As’aluka Yâ Allâhu Ya Allâhu Ya Allâhu Ya Sami`u Ya Qarîbu Ya Mujîbu Ya Sari`u Ya Muntaqimu Ya Syadidul-Bathsyi Ya Jabbâru Ya Qahhâru Ya Man la Yu`jizuhu qahrul-jabâbirati, wa lâ ya`dhumu `alaihi halakul-mutamarridîna minal-mulûkil akasirati an taj`ala kaida man kâdanî fî naḫrihi, wa makra man makara bî `â’idan `alaihi, wa ḫufrata man ḫafara lî wâqi`an fîhâ, wa man nashaba lî syabakatal-khidâ`i, ij`alhu Yâ Sayyidî musâqan ilaihâ, wa mushâdan fîhâ wa asîran ladaihâ.</p>
+            <p class="verse-indo">Aku memohon kepada-Mu, ya Allah, ya Allah, ya Allah, yang Maha Mendengar, yang Mahadekat, yang Maha Pengabul doa, yang Mahacepat, yang Maha Penuntut balas, yang Mahaperkasa, wahai Dzat yang keras siksaan-Nya, yâ Jabbâr (Mahakuasa), yâ Qahhâr (Maha Memaksa), wahai Dzat yang tak dapat dilemahkan oleh penaklukan para penguasa dan tidak sulit atas-Nya menghancurkan orang yang durhaka dari kalangan para raja dan kaisar. Aku memohon kepada-Mu, kiranya Engkau jadikan persekongkolan orang yang bermaksud jahat kepadaku mengakibatkan ia terbantai sendiri, (jadikan) makarnya orang yang makar kepadaku kembali kepada dirinya, (jadikan) galian orang yang menggali lubang untukku membuatnya jatuh sendiri ke dalamnya, dan orang yang memasang jaring tipuan kepadaku, jadikan ia, wahai Tuhanku, terjerumus ke dalamnya, binasa di dalamnya dan menjadi tawanannya.</p>
+        </div>
+
+        <div class="verse-card">
+            <div class="verse-meta"><span class="verse-badge">Bait 3</span></div>
+            <p class="verse-arabic">اللّٰهُمَّ بِحَقِّ كٓهٰيٰعٓصٓ اكْفِنَا هَمَّ الْعِدَا، وَلَقِّهِمُ الرَّدَى، وَاجْعَلْهُمْ لِكُلِّ حَبِيْبٍ فِدًى، وَسَلِّطْ عَلَيْهِمْ عَاجِلَ النِّقْمَةِ فِى الْيَوْمِ وَالْغَدَا <span class="end-ayah">۝٣</span></p>
+            <p class="verse-latin">Allâhumma biḫaqqi Kaf Ha Ya `Ain Shad (3x), ikfinâ hammal-`idâ, walaqqihimur-rada, waj`alhum likulli ḫabîbi fidâ, wa sallith `alaihim `âjilan-niqmati fil-yaumi wal-ghadâ.</p>
+            <p class="verse-indo">Ya Allah, berkat haknya Kâf hâ yâ ‘aîn shâd (3x), cukupkanlah kami dengan sebuah pertolongan terhindar dari target musuh. Lemparkan mereka ke dalam kehinaan. Jadikan mereka sebagai tebusan bagi setiap orang yang dicintainya. Kuasakan atas mereka segera mendapatkan kedengkian mereka pada hari ini dan esok.</p>
+        </div>
+
+        <div class="verse-card">
+            <div class="verse-meta"><span class="verse-badge">Bait 4</span></div>
+            <p class="verse-arabic">اَللّٰهُمَّ بَدِّدْ شَمْلَهُمْ، اَللّٰهُمَّ فَرِّقْ جَمْعَهُمْ، اَللّٰهُمَّ قَلِّلْ عَدَدَهُمْ، اَللّٰهُمَّ فُلَّ حَدَّهُمْ، اَللّٰهُمَّ اجْعَلِ الدَّائِرَةَ عَلَيْهِمْ، اَللّٰهُمَّ أَرْسِلِ الْعَذَابَ إِلَيْهِمْ <span class="end-ayah">۝٤</span></p>
+            <p class="verse-latin">Allâhumma baddid syamlahum, Allâhumma farriq jam`ahum, Allâhumma qallil `adadahum, Allâhumma fulla ḫaddahum, Allâhummaj`alid-dâ’irata `alaihim, Allâhumma arsilil-`adzâba ilaihim.</p>
+            <p class="verse-indo">Ya Allah, cerai beraikan persatuan mereka. Ya Allah pisah-pisahkan kumpulan mereka. Ya Allah, sedikitkan jumlah mereka. Ya Allah, lepaskanlah ikatan mereka. Ya Allah, buatlah mereka terlokalisir. Ya Allah, turunkan azab siksaan kepada mereka.</p>
+        </div>
+
+        <div class="verse-card">
+            <div class="verse-meta"><span class="verse-badge">Bait 5</span></div>
+            <p class="verse-arabic">اللّٰهُمَّ أَخْرِجْهُمْ عَنْ دَائِرَةِ الْحِلْمِ، وَاسْلُبْهُمْ مَدَدَ اْلإِمْهَالِ، وَغُلَّ أَيْدِيَهُمْ، وَاشْدُدْ عَلَى قُلُوْبِهِمْ، وَلَا تُبَلِّغْهُمُ اْلاٰمَالَ <span class="end-ayah">۝٥</span></p>
+            <p class="verse-latin">Allâhumma akhrijhum `an dâ’iratil-ḫilmi, waslubhum madadal-imhâli, wa ghulla aidiyahum wasydud `ala qulûbihim wa lâ tuballigh humul-âmâl(a).</p>
+            <p class="verse-indo">Ya Allah, keluarkan mereka dari kawasan sifat penyantun, cabutlah dari mereka perpanjangan masa penangguhan siksa, ikat tangan-tangan mereka, keraskan hati mereka, serta jangan sampaikan mereka pada cita-citanya.</p>
+        </div>
+
+        <div class="verse-card">
+            <div class="verse-meta"><span class="verse-badge">Bait 6</span></div>
+            <p class="verse-arabic">اللّٰهُمَّ مَزِّقْهُمْ كُلَّ مُمَزَّقٍ مَزَّقْتَهُ لِأَعْدَائِكَ إِنْتِصَارًا لِأَنْبِيَائِكَ وَرُسُلِكَ وَأَوْلِيَائِكَ <span class="end-ayah">۝٦</span></p>
+            <p class="verse-latin">Allâhumma mazziqhum kulla mumazzaqi mazzaqtahu li’a`dâ’ika intishâran li anbiya’ika wa rusulika wa auliyâ’ika.</p>
+            <p class="verse-indo">Ya Allah, hancurkan mereka dengan sehancur-hancurnya sebagaimana Engkau hancurkan para musuh-Mu sebagai kemenangan bagi para nabi, rasul dan kekasih-Mu.</p>
+        </div>
+
+        <div class="verse-card">
+            <div class="verse-meta"><span class="verse-badge">Bait 7</span></div>
+            <p class="verse-arabic">اَللّٰهُمَّ انْتَصِرْلَنَا انْتِصَارَكَ لِأَحْبَابِكَ عَلَى أَعْدَائِكَ <span class="end-ayah">۝٧</span></p>
+            <p class="verse-latin">Allâhummantashir lanântishâraka li aḫbâbika `ala a’dâ’ika.</p>
+            <p class="verse-indo">Ya Allah, menangkanlah kami sebagaimana Engkau menangkan para kekasih-Mu atas para musuh-Mu.</p>
+        </div>
+
+        <div class="verse-card">
+            <div class="verse-meta"><span class="verse-badge">Bait 8</span></div>
+            <p class="verse-arabic">اَللّٰهُمَّ لَا تُمَكِّنِ اْلأَعْدَاءَ فِيْنَا، وَلَا تُسَلِّطْهُمْ عَلَيْنَا بِذُنُوْبِنَا <span class="end-ayah">۝٨</span></p>
+            <p class="verse-latin">Allâhumma lâ tumakkinil-a’dâ’a fînâ, wa lâ tusallithhum `alainâ bidzunûbinâ.</p>
+            <p class="verse-indo">Ya Allah, jangan Engkau kokohkan para musuh pada kami dan jangan karena dosa-dosa kami Engkau berikan kekuasaan pada mereka untuk menguasai kami.</p>
+        </div>
+
+        <div class="verse-card">
+            <div class="verse-meta"><span class="verse-badge">Bait 9</span></div>
+            <p class="verse-arabic">حٰمٓ حٰمٓ حٰمٓ حٰمٓ حٰمٓ حٰمٓ حٰمٓ حُمَّ اْلأَمْرُ وَجَاءَ النَّصْرُ فَعَلَيْنَا لَا يُنْصَرُونَ <span class="end-ayah">۝٩</span></p>
+            <p class="verse-latin">Ḫâmîm, Ḫâmîm, Ḫâmîm, Ḫâmîm, Ḫâmîm, Ḫâmîm, Ḫâmîm. Ḫummal-amru wa jâ’an-nashru fa`alaina lâ yunsharû(na).</p>
+            <p class="verse-indo">Hâ mîm (7x). Telah ditakdirkan suatu urusan dan telah datang pertolongan, sehingga mereka tidak mampu mengalahkan kami.</p>
+        </div>
+
+        <div class="verse-card">
+            <div class="verse-meta"><span class="verse-badge">Bait 10</span></div>
+            <p class="verse-arabic">حٰمٓ عٓسٓقٓ حِمَايَتُنَا مِمَّا نَخَافُ <span class="end-ayah">۝١٠</span></p>
+            <p class="verse-latin">Ḫâmim `ain sin qaf ḫimâyatuna mimmâ nakhâf(u).</p>
+            <p class="verse-indo">Hâ mîm ‘aîn sîn qâf, adalah perlindungan kami dari apa saja yang kami takuti.</p>
+        </div>
+
+        <div class="verse-card">
+            <div class="verse-meta"><span class="verse-badge">Bait 11</span></div>
+            <p class="verse-arabic">اَللّٰهُمَّ قِنَا شَرَّ الْأَسْوَاءِ، وَلَا تَجْعَلْنَا مَحَلاًّ لِلْبَلْوَى، اَللّٰهُمَّ أَعْطِنَا أَمَلَ الرَّجَاءِ، وَفَوْقَ اْلأَمَلِ <span class="end-ayah">۝١١</span></p>
+            <p class="verse-latin">Allâhumma qinâ syarral-aswâ-i, wa lâ taj`alnâ maḫalla lil-balwa, Allâhumma a’thinâ amalar-rajâ’i, wa fauqal-amal(i).</p>
+            <p class="verse-indo">Ya Allah, lindungi kami dari kejahatan yang paling buruk dan jangan Engkau jadikan kami sebagai tempat sasaran bencana. Ya Allah, anugerahilah kami pengharapan dan di atas harapan.</p>
+        </div>
+
+        <div class="verse-card">
+            <div class="verse-meta"><span class="verse-badge">Bait 12</span></div>
+            <p class="verse-arabic">يَاهُوْ يَاهُوْ يَاهُوْ، يَامَنْ بِفَضْلِهِ لِفَضْلِهِ نَسْأَلُكَ الْعَجَلَ الْعَجَلَ الْعَجَلَ، إِلٰهِيْ اْلإِجَابَةَ اْلإِجَابَةَ <span class="end-ayah">۝١٢</span></p>
+            <p class="verse-latin">Yâ Huwa, Yâ Huwa, Yâ Huwa, yâ Man bifadhlihi lifadl-lihi, nas’alukal-`ajalal-`ajalal-`ajala, ilâhîl-ijâbatal-ijâbata.</p>
+            <p class="verse-indo">Wahai Dia, wahai Dia, wahai Dia. Wahai Dzat yang dengan anugerah-Nya untuk mendapatkan anugerah-Nya kami memohon, wahai Tuhanku, kami meminta segera dikabulkan, segera dikabulkan. Tuhanku, semoga terkabul, semoga terkabul.</p>
+        </div>
+
+        <div class="verse-card">
+            <div class="verse-meta"><span class="verse-badge">Bait 13</span></div>
+            <p class="verse-arabic">يَا مَنْ أَجَابَ نُوحًا فِيْ قَوْمِهِ، يَا مَنْ نَصَرَ إِبْرَاهِيْمَ عَلَى أَعْدَائِهِ، يَا مَنْ رَدَّ يُوسُفَ عَلَى يَعْقُوبَ، يَا مَنْ كَشَفَ ضُرَّ أَيُّوبَ، يَامَنْ أَجَابَ دَعْوَةَ زَكَرِيَّا، يَامَنْ قَبِلَ تَسْبِيْحَ يُونُسَ ابْنِ مَتَّى <span class="end-ayah">۝١٣</span></p>
+            <p class="verse-latin">Yâ Man ajâba nûḫan fî qaumihi, Yâ Mân nashara Ibrâhîma `ala a’dâ’ihi, wa Yâ Man radda Yûsufa `ala Ya`qûba, wa Yâ Mân kasyafa dlurra Ayyûba. Yâ Mân ajâba da`wata Zakariyyâ, Yâ Man qabila tasbîḫa Yûnusabni Matta.</p>
+            <p class="verse-indo">Wahai Dzat yang mengabulkan doa Nabi Nuh dalam masalah kaumnya. Wahai Dzat yang menolong Nabi Ibrahim atas para musuhnya. Wahai Dzat yang mengembalikan Nabi Yusuf ke pangkuan Nabi Ya’qub. Wahai Dzat yang menghilangkan penderitaan Nabi Ayyub. Wahai Dzat yang mengabulkan doa Nabi Zakariya. Wahai Dzat Yang menerima tasbihnya Nabi Yunus bin Matta.</p>
+        </div>
+
+        <div class="verse-card">
+            <div class="verse-meta"><span class="verse-badge">Bait 14</span></div>
+            <p class="verse-arabic">نَسْأَلُكَ اللّٰهُمَّ بِأَسْرَارِ أَصْحَابِ هٰذِهِ الدَّعَوَاتِ الْمُسْتَجَابَاتِ، أَنْ تَتَقَبَّلَ مَا بِهِ دَعَوْنَاكَ، وَأَنْ تُعْطِيَنَا مَاسَأَلْنَاكَ، أَنْجِزْ لَنَا وَعْدَكَ الَّذِيْ وَعَدْتَهُ لِعِبَادِكَ الْمُؤْمِنِيْنَ، لَا إِلٰهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّيْ كُنْتُ مِنَ الظَّالِمِيْنَ <span class="end-ayah">۝١٤</span></p>
+            <p class="verse-latin">Nas’aluka Allâhumma biasrâri ash-ḫâbi hâdzihid-da`awâtil-mustajâbâti, an tataqabbala mâ bihi da`aunâka wa an tu'thiyanâ mâ sa’alnâka anjiz lanâ wa`dakal-ladzi wa`adtahu li `ibâdikal-mu’minîna lâ ilâha illâ anta subḫânaka innî kuntu minadh-dhâlimîn(a).</p>
+            <p class="verse-indo">Kami memohon kepada-Mu, ya Allah, dengan wasilah rahasia-rahasia para pemilik doa-doa yang mustajab ini, kiranya Engkau menerima dari kami apa saja yang kami mintakan kepada-Mu dan kiranya Engkau memberikan kepada kami apa saja yang kami mohonkan kepada-Mu. Wujudkan untuk kami janji-Mu yang telah Engkau janjikan kepada para hamba-Mu yang mu’min. Tiada Tuhan selain Engkau. Maha Suci Engkau. Sesungguhnya aku termasuk golongan orang-orang yang berbuat aniaya.</p>
+        </div>
+
+        <div class="verse-card">
+            <div class="verse-meta"><span class="verse-badge">Bait 15 (Dibaca 3x)</span></div>
+            <p class="verse-arabic">إِنْقَطَعَتْ آمَالُنَا وَعِزَّتِكَ إلَّا مِنْكَ، وَخَابَ رَجَاؤُنَا وَحَقِّكَ إلَّا فِيْكَ (×٣) <span class="end-ayah">۝١٥</span></p>
+            <p class="verse-latin">Inqatha`at âmâlunâ wa `izzatika illâ minka, wa khâba rajâ’unâ wa ḫaqqika illâ fîka. (3x)</p>
+            <p class="verse-indo">Angan-anganku putus demi kemuliaan-Mu kecuali dari Engkau. Harapan kami sia-sia demi Haq-Mu kecuali kepada-Mu. (3x)</p>
+        </div>
+
+        <div class="verse-card">
+            <div class="verse-meta"><span class="verse-badge">Bait 16</span></div>
+            <p class="verse-arabic">إِنْ أَبْطَأَتْ غَارَةُ الأَرْحَامِ وَابْتَعَدَتْ فَأَقْرَبُ الشَّيْءِ مِنَّا غَارَةُ اللهِ <span class="end-ayah">۝١٦</span></p>
+            <p class="verse-latin">In abtha’at ghâratul-arḫâmi wabta`adat. Fa-aqrabusy-syai’i minnâ ghâratullâhi.</p>
+            <p class="verse-indo">Jika terlambat dan menjadi jauh pasukan kerabat, maka sesuatu yang paling dekat dari kami adalah pasukan Allah.</p>
+        </div>
+
+        <div class="verse-card">
+            <div class="verse-meta"><span class="verse-badge">Bait 17</span></div>
+            <p class="verse-arabic">يَاغَارَةَ اللهِ جِدِّي السَيْرَ مُسْرِعَـةً فيِ حَلِّ عُقْدَتِنَا يَاغَـارَةَ اللهِ <span class="end-ayah">۝١٧</span></p>
+            <p class="verse-latin">Yâ ghâratallâhi jiddis-saira musri`atan. Fî ḫalli `uqdatinâ Ya Ghâratallâhi.</p>
+            <p class="verse-indo">Wahai Pasukan Allah, bergegas-gegaslah bergerak secara cepat, di dalam mengurai tali simpul kami, wahai pasukan Allah.</p>
+        </div>
+
+        <div class="verse-card">
+            <div class="verse-meta"><span class="verse-badge">Bait 18</span></div>
+            <p class="verse-arabic">عَدَتِ الْعَـادُونَ وَجـــَارُوْا وَرَجَوْنَا اللهَ مُجِــيْرًا <span class="end-ayah">۝١٨</span></p>
+            <p class="verse-latin">`Adatil-`âdûna wa jârû, wa rajaunâllâha mujîra(n).</p>
+            <p class="verse-indo">Telah melampaui batas orang-orang yang zalim dan berbuat aniaya, dan kami berharap kepada Allah sebagai Dzat yang Maha Melindungi.</p>
+        </div>
+
+        <div class="verse-card">
+            <div class="verse-meta"><span class="verse-badge">Bait 19</span></div>
+            <p class="verse-arabic">وَكَفَى بِاللهِ وَلِيًّــــا وَكَفَى بِاللهِ نَصِـيْرًا <span class="end-ayah">۝١٩</span></p>
+            <p class="verse-latin">Wa kafa billâhi waliyyan wa kafa billâhi nashîran.</p>
+            <p class="verse-indo">Cukuplah Allah sebagai pelindung dan cukuplah Allah sebagai penolong.</p>
+        </div>
+
+        <div class="verse-card">
+            <div class="verse-meta"><span class="verse-badge">Bait 20</span></div>
+            <p class="verse-arabic">وَحَسْبُنَا اللهُ وَنِعْمَ الْوَكِيْلُ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ الْعَلِيِّ الْعَظِيْمِ، إِسْتَجِبْ لَنَا اٰمِيْن <span class="end-ayah">۝٢٠</span></p>
+            <p class="verse-latin">Wa ḫasbunallahu wa ni`mal-wakîl(u), wa lâ ḫaula wa lâ quwwata illâ billâhil-`aliyyil-`adhîm(i), istajib lanâ. Âmîn.</p>
+            <p class="verse-indo">Cukuplah Allah menjadi penolong kami dan Allah adalah sebaik-baik yang diserahi. Tiada daya dan tiada kekuatan melainkan dengan pertolongan Allah yang Mahatinggi dan Agung. Kabulkan doa kami. Amin.</p>
+        </div>
+
+        <div class="verse-card">
+            <div class="verse-meta"><span class="verse-badge">Bait 21</span></div>
+            <p class="verse-arabic">فَقُطِعَ دَابِرُ الْقَوْمِ الَّذِينَ ظَلَمُوْا، وَالْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ. وَصَلَّى اللهُ عَلَى سَيِّدِنَا مُحَمَّدٍ ࣙالنَّبِيِّ الْأُمِّيِّ وَعَلَى اٰلِهِ وَصَحْبِهِ وَسَلَّمَ <span class="end-ayah">۝٢١</span></p>
+            <p class="verse-latin">Faquti`a dâbirul-qaumil-ladzîna dhalamû, walḫamdulillâhi rabbil-`âlamîn(a). Wa shallallâhu `alâ Sayyidinâ Muḫammadinin nabiyyil ummiyyi wa `alâ âlihi wa shaḫbihi wa sallam(a).</p>
+            <p class="verse-indo">Maka orang-orang yang zalim itu dimusnahkan sampai ke akar-akarnya. Segala puji bagi Allah, Tuhan semesta alam. Semoga Allah melimpahkan rahmat kepada junjungan kami Baginda Muhammad, beserta keluarga dan sahabat seluruhnya.</p>
+        </div>
+    </section>
+
+    <div class="section-spacer"></div>
+
+    <!-- ========================================== -->
+    <!-- 2. HIZIB SAKRAN                            -->
+    <!-- ========================================== -->
+    <section id="sakran">
+        <div class="hizib-header">
+            <div class="arab-title">حِزْبُ السَّكْرَانِ</div>
+            <h1>Hizib Sakran</h1>
+            <p>Habib Abu Bakar as-Sakran • Wirid Benteng Penjagaan Diri</p>
+        </div>
+
+        <div class="basmalah-box">
+            <span>بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</span>
+        </div>
+
+        <div class="verse-card">
+            <div class="verse-meta"><span class="verse-badge">Bait 1</span></div>
+            <p class="verse-arabic">اَللّٰهُمَّ إِنِّي احْتَطْتُ بِدَرْبِ اللهِ، طُوْلُهُ مَا شَاءَ اللهُ، قُفْلُهُ لَا إِلٰهَ إِلَّا اللهُ، بَابُهُ مُحَمَّدٌ رَسُوْلُ اللهِ، صَلَّى الله عَلَيْهِ وَسَلَّمَ، سَقْفُهُ لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ العَلِيِّ الْعَظِيْمِ <span class="end-ayah">۝١</span></p>
+            <p class="verse-latin">Allâḫumma innîḫtath-tu bidarbillâhi thûluhu mâ syâ’allâhu. Qufluhu lâ ilâha illallâhu, bâbuhu Muḫammadun Rasûlullâhi, shallallâhu `alaihi wa sallama, saqfuhu lâ haula wa lâ quwwata illâ billâhil-`aliyyil-`adhîm(i).</p>
+            <p class="verse-indo">Ya Allah! Sungguh aku mengelilingi diriku dengan penjagaan Allah. Panjangnya ‘Mâ syâ-Allah’ (sesuatu yang dikehendaki Allah). Kuncinya ‘Lâ ilâha illallâh’ (tiada Tuhan selain Allah). Pintunya ‘Muhammadur-Rasûlullâh ﷺ’ (Muhammad adalah utusan Allah). Atapnya ‘Lâ haula walâ quwwata illâ billâhil ‘aliyyil ‘azhim’ (Tidak ada kekuatan menjalankan ketaatan dan tidak ada daya upaya menghindari kemaksiatan kecuali dengan pertolongan Allah yang Mahatinggi dan Agung).</p>
+        </div>
+
+        <div class="verse-card">
+            <div class="verse-meta"><span class="verse-badge">Bait 2 (Al-Fatihah 3x)</span></div>
+            <p class="verse-arabic">أَحَاطَ بِنَا مِنْ ﴿بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ، اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَ ۙ، الرَّحْمٰنِ الرَّحِيْمِ ۙ، مٰلِكِ يَوْمِ الدِّيْنِ ۗ، اِيَّاكَ نَعْبُدُ وَاِيَّاكَ نَسْتَعِيْنُ ۗ، اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَ ۙ، صِرَاطَ الَّذِيْنَ اَنْعَمْتَ عَلَيْهِمْ ەۙ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّاۤلِّيْنَ﴾ (×٣) <span class="end-ayah">۝٢</span></p>
+            <p class="verse-latin">Aḫâtha binâ min bismillâhir-raḫmânir-raḫîm(i). Al-ḫamdulillâhi rabbil-`âlamîn(a). Arraḫmânir-raḫîm. Mâliki yaumid-dîn(i). Iyyâka na`budu wa iyyâka nasta`în(u). Ihdinash-shirâthal-mustaqîm(a). Shirâtal-ladzîna an`amta `alaihim ghairil-maghdlûbi `alaihim wa lâdl-dlâllîn(a). (3x)</p>
+            <p class="verse-indo">Semoga Allah mengelilingi kami dengan (bacaan) “Dengan menyebut nama Allah Yang Maha Pemurah lagi Maha Penyayang. Segala puji bagi Allah, Tuhan semesta alam, Maha Pemurah lagi Maha Penyayang, yang menguasai hari pembalasan. Hanya kepada Engkaulah kami menyembah dan hanya kepada Engkaulah kami mohon pertolongan. Tunjukilah kami jalan yang lurus, (yaitu) jalan orang-orang yang telah Engkau anugerahkan nikmat kepada mereka, bukan (jalan) mereka yang dimurkai dan bukan (pula jalan) mereka yang sesat.” (QS Al-Fatihah: 1–7) (3x).</p>
+        </div>
+
+        <div class="verse-card">
+            <div class="verse-meta"><span class="verse-badge">Bait 3</span></div>
+            <p class="verse-arabic">سُوْرٌ سُوْرٌ سُوْرٌ <span class="end-ayah">۝٣</span></p>
+            <p class="verse-latin">Sûrun sûrun sûrun.</p>
+            <p class="verse-indo">Bentengilah diriku, bentengilah diriku, bentengilah diriku.</p>
+        </div>
+
+        <div class="verse-card">
+            <div class="verse-meta"><span class="verse-badge">Bait 4 (Ayat Kursi)</span></div>
+            <p class="verse-arabic">اَللّٰهُ لَآ اِلٰهَ اِلَّا هُوَ ۚ اَلْحَيُّ الْقَيُّوْمُ ەۚ لَا تَأْخُذُهٗ سِنَةٌ وَّلَا نَوْمٌ ۗ لَهٗ مَا فِى السَّمٰوٰتِ وَمَا فِى الْاَرْضِ ۗ مَنْ ذَا الَّذِيْ يَشْفَعُ عِنْدَهٗٓ اِلَّا بِاِذْنِهٖ ۗ يَعْلَمُ مَا بَيْنَ اَيْدِيْهِمْ وَمَا خَلْفَهُمْ ۚ وَلَا يُحِيْطُوْنَ بِشَيْءٍ مِّنْ عِلْمِهٖٓ اِلَّا بِمَا شَــاۤءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمٰوٰتِ وَالْاَرْضَ ۚ وَلَا يَـُٔوْدُهٗ حِفْظُهُمَــا ۚ وَهُوَ الْعَلِيُّ الْعَظِيْمُ <span class="end-ayah">۝٤</span></p>
+            <p class="verse-latin">Allâhu lâ ilâha illâ Huwal-ḫayyul-qayyûm(u), lâ ta’khudzuhu sinatun wa lâ naum(un), lahu mâ fis-samâwâti wa mâ fil-ardli, man dzal-ladzî yasyfa`u `indahu illâ bi’idznihi, ya`lamu mâ baina aidihim wa mâ khalfahum wa lâ yuḫîthûna bisyai’in min `ilmihi illâ bimâ sya’a, wasi`a kursiyuhus-samâwâti wal-ardla wa lâ ya’ûduhu ḫifdhuhuma wa huwal-`aliyyul-`adhîm(u).</p>
+            <p class="verse-indo">Allah, tidak ada tuhan selain Dia. Yang Mahahidup, Yang terus-menerus mengurus (makhluk-Nya), tidak mengantuk dan tidak tidur. Milik-Nya apa yang ada di langit dan apa yang ada di bumi. Tidak ada yang dapat memberi syafaat di sisi-Nya tanpa izin-Nya. Dia mengetahui apa yang di hadapan mereka dan apa yang di belakang mereka, dan mereka tidak mengetahui sesuatu apa pun tentang ilmu-Nya melainkan apa yang Dia kehendaki. Kursi-Nya meliputi langit dan bumi. Dan Dia tidak merasa berat memelihara keduanya, dan Dia Mahatinggi, Mahabesar (QS Al-Baqarah: 255).</p>
+        </div>
+
+        <div class="verse-card">
+            <div class="verse-meta"><span class="verse-badge">Bait 5</span></div>
+            <p class="verse-arabic">بِنَا اسْتَدَارَتْ كَمَا اسْتَدَارَتِ الْمَلَائِكَةُ بِمَدِيْنَةِ الرَّسُوْلِ بِلَا خَنْدَقٍ وَلَا سُوْرٍ، مِنْ كُلِّ قَدَرٍ مَقْدُوْرٍ، وَحَذَرٍ مَحْذُوْرٍ، وَمِنْ جَمِيْعِ الشُّرُوْرِ، تَتَرَّسْنَا بِاللهِ (×٣) مِنْ عَدُوِّنَا وَعَدُوِّ الله، مِنْ سَاقِ عَرْشِ اللهِ إِلَى قَاعِ أَرْضِ الله، بِمِائَةِ أَلْفِ أَلْفِ أَلْفِ لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ العَلِيِّ الْعَظِيْمِ، صِنْعَتُهُ لَا تَنْقَطِعُ بِمِائَةِ أَلْفِ أَلْفِ أَلْفِ لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ العَلِيِّ الْعَظِيْمِ، عَزِيْمَتُهُ لَا تَنْشَقُّ بِمِائَةِ أَلْفِ أَلْفِ أَلْفِ لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ العَلِيِّ الْعَظِيْمِ <span class="end-ayah">۝٥</span></p>
+            <p class="verse-latin">Binâstadârat kamastadâratil-malâ’ikatu bimadînatir-rasûli bilâ khandaqin wa lâ sûr(i), min kulli qadarin maqdûr(i), wa ḫadzarin maḫdzûr(i), wa min jamî`isy-syurûr(i), tatarrasnâ billâhi (3x) min `aduwwinâ wa `aduwwillâh, min sâqi `arsyillâhi ila qâ`i ardlillâh, bimi’ati alfi alfi alfi lâ ḫaula wa lâ quwwata illâ billâhil-`aliyyil-`adhîmi, shin`atuhu lâ tanqathi`u bi mi’ati alfi alfi alfi lâ ḫaula wa lâ quwwata illâ billâhil-`aliyyil-`adhîmi, `azîmatuhu lâ tansyaqqu bi mi’ati alfi alfi alfi lâ ḫaula wa lâ quwwata illâ billâhil-`aliyyil-`adhîmi.</p>
+            <p class="verse-indo">Kami terlindungi, sebagaimana para malaikat yang melindungi kota Rasulullah (Madinah) tanpa parit dan benteng, dari setiap kekuatan yang ditentukan, dari kewaspadaan yang perlu diwaspadai, dari semua keburukan. Kami hanya berperisaikan Allah (3x) dari musuh kami dan musuh Allah, dari penjaga ‘Arasy Allah ke dasar bumi Allah, berkat seratus miliar ‘Lâ haula walâ quwwata illâ billâhil ‘aliyyil ‘adhîm’. Pekerjaan-Nya tidak terputus berkat seratus miliar kalimat tersebut, dan ketetapan-Nya tidak retak berkat seratus miliar kalimat tersebut.</p>
+        </div>
+
+        <div class="verse-card">
+            <div class="verse-meta"><span class="verse-badge">Bait 6</span></div>
+            <p class="verse-arabic">اَللّٰهُمَّ إِنْ أَحَدٌ أَرَادَنِيْ بِسُوْءٍ مِنَ الْجِنِّ وَاْلإِنْسِ وَالْوُحُوْشِ وَغَيْرِهِمْ مِنْ سَائِرِ الْمَخْلُوْقَاتِ مِنْ بَشَرٍ أَوْ شَيْطَانٍ أَوْ سُلْطَانٍ أَوْ وَسْوَاسٍ، فَارْدُدْ نَظْرَهُمْ فِي انْتِكَاسٍ، وَقُلُوْبَهُمْ فِي وَسْوَاسٍ، وَأَيْدِيَهُمْ فِيْ إِفْلَاسٍ، وَأَوْبِقْهُمْ مِنَ الرِّجْلِ إِلَى الرَّأْسِ. لَا فِيْ سَهْلٍ يَجْدَعُ وَلَا فِي جَبَلٍ يَطْلَعُ بِمِائَةِ أَلْفِ أَلْفِ أَلْفِ لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ الْعَلِيِّ الْعَظِيْمِ، وَصَلَّى اللهُ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ وَسَلَّمَ <span class="end-ayah">۝٦</span></p>
+            <p class="verse-latin">Allâhumma in aḫadun arâdanî bisû’in minal-jinni wal-insi wal-wuḫûsyi wa ghairihim min sâiril makhlûqâti min basyarin au syaithânin au sulthânin au waswâsin fardud nadharahum fintikâsin wa qulûbahum fî waswâsin wa aidiyahum fî iflâsin wa aubiqhum minar-rijli ilar-ra’si lâ fî sahlin yajda`u wa lâ fî jabalin yathla`u bimi’ati alfi alfi alfi lâ ḫaula wa lâ quwwata illâ billâhil-`aliyyil-`adhîmi. Wa shallallâhu `ala sayyidinâ Muḫammadin wa `ala âlihi wa shaḫbihi wa sallam(a).</p>
+            <p class="verse-indo">Ya Allah! Jika seseorang ingin berbuat jahat kepadaku, baik dari kalangan jin, manusia, binatang buas, maupun makhluk apa saja, baik dari manusia, setan, penguasa (zalim), maupun bisikan jahat, maka kembalikan pandangan (pikiran) mereka dalam keadaan terjungkir, hati mereka dalam keragu-raguan, tangan-tangan mereka dalam keadaan gagal (tak bisa berbuat banyak), hancurkan/hinakan tipu daya mereka dari kaki sampai kepalanya, tak mampu melintas di tanah datar dan tidak mampu mendaki di gunung, berkat seratus miliar ‘Lâ haula walâ quwwata illâ billâhil ‘aliyyil ‘azhîm’. Semoga shalawat dan salam dilimpahkan Allah kepada junjungan kita, Muhammad, beserta keluarga dan para sahabatnya.</p>
+        </div>
+
+        <div class="verse-card">
+            <div class="verse-meta"><span class="verse-badge">Bait 7</span></div>
+            <p class="verse-arabic">سُبْحَانَ رَبِّكَ رَبِّ اْلعِزَّةِ عَمَّا يَصِفُوْنَ. وَسَلَامٌ عَلَى الْمُرْسَلِيْنَ وَالْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ فيِْ كُلِّ لَحْظَةٍ أَبَدًا، عَدَدَ خَلْقِهِ وَرِضَى نَفْسِهِ وَزِنَةَ عَرْشِهِ وَمِدَادَ كَلِمَاتِهِ <span class="end-ayah">۝٧</span></p>
+            <p class="verse-latin">Subḫâna rabbika rabbil-`izzati `ammâ yashifûn(a). Wa salâmun `alal-mursalîna wal-ḫamdulillâhi rabbil-`âlamîn(a) fî kulli laḫdhatin abadan, ‘adada khalqihi wa ridlâ nafsihi wa zinata ‘arsyihi wa midâda kalimâtihi.</p>
+            <p class="verse-indo">Mahasuci Tuhanmu Tuhan yang Mahamulia dari segala tuduhan yang mereka sifatkan. Semoga kesejahteraan atas para rasul. Segala puji bagi Allah Tuhan seluruh keberadaan. Selalu, dalam tiap kedipan, sebanyak hitungan ciptaan-Nya, keridhaan Diri-Nya, hiasan Arsy-Nya, dan tinta Kalimat-Nya.</p>
+        </div>
+    </section>
+
+    <div class="section-spacer"></div>
+
+    <!-- ========================================== -->
+    <!-- 3. HIZIB BAHR                              -->
+    <!-- ========================================== -->
+    <section id="bahr">
+        <div class="hizib-header">
+            <div class="arab-title">حِزْبُ الْبَحْرِ</div>
+            <h1>Hizib Bahr</h1>
+            <p>Syekh Abul Hasan asy-Syadzili • Wirid Kelancaran Urusan & Keamanan</p>
+        </div>
+
+        <div class="basmalah-box">
+            <span>بِسْمِ اللهِ الرَّحْمٰنِ الرَّحْيْمِ</span>
+        </div>
+
+        <div class="verse-card">
+            <div class="verse-meta"><span class="verse-badge">Bait 1</span></div>
+            <p class="verse-arabic">يَا اللهُ يَا عَلِيُّ يَا عَظِيْمُ يَا حَلِيْمُ يَا عَلِيْمُ <span class="end-ayah">۝١</span></p>
+            <p class="verse-latin">Ya Allâhu Ya `Aliyyu Yâ `Adhîmu Yâ Ḫalîmu Yâ `Alîmu.</p>
+            <p class="verse-indo">Ya Allah, wahai Dzat yang Mahatinggi, wahai Dzat yang Mahaagung, wahai yang Mahasantun, wahai Dzat yang Maha Mengetahui.</p>
+        </div>
+
+        <div class="verse-card">
+            <div class="verse-meta"><span class="verse-badge">Bait 2</span></div>
+            <p class="verse-arabic">أَنْتَ رَبِّيْ وَعِلْمُكَ حَسْبِيْ فَنِعْمَ الرَّبُّ رَبِّيْ وَنِعْمَ اْلحَسْبُ حَسْبِيْ، تَنْصُرُ مَنْ تَشَاءُ وَأَنْتَ اْلعَزِيْزُ الرَّحِيْمُ <span class="end-ayah">۝٢</span></p>
+            <p class="verse-latin">Anta rabbî wa `ilmuka ḫasbî fani`mar-rabbu rabbî wani`mal-ḫasbu ḫasbî tanshuru man tasyâ’u wa antal-`azîzur-raḫîm(u).</p>
+            <p class="verse-indo">Engkaulah Tuhanku, ilmu-Mu yang mencukupi diriku, sebaik-baik Tuhan adalah Tuhanku, dan sebaik-baik Pencukup adalah Dzat yang mencukupi diriku. Engkau menolong siapa saja yang Engkau kehendaki dan Engkaulah yang Mahamulia lagi Maha Penyayang.</p>
+        </div>
+
+        <div class="verse-card">
+            <div class="verse-meta"><span class="verse-badge">Bait 3</span></div>
+            <p class="verse-arabic">نَسْاَلُكَ الْعِصْمَةَ فِي الْحَرَكَاتِ وَالسَّكَنَاتِ وَالْكَلِمَاتِ وَالْإِرَادَاتِ وَالْخَطَرَاتِ، مِنَ الشُّكُوْكِ وَالظُّنُوْنِ وَالْأَوْهَامِ السَّاتِرَةِ لِلْقُلُوْبِ عَنْ مُطَالَعَةِ الْغُيُوْبِ <span class="end-ayah">۝٣</span></p>
+            <p class="verse-latin">Nas’alukal-`ishmata fil-ḫarakâti was-sakanâti wal-kalimâti wal-irâdâti wal-khatharâti minasy-syukûki wadh-dhunûni wal-auhâmis-sâtirati lil-qulûbi `an muthâla`atil-ghuyûbi.</p>
+            <p class="verse-indo">Kami mohon kepada-Mu penjagaan dalam gerakan, diam, kalimat, kehendak, dan lintasan-lintasan yang ada di hati dari keraguan, prasangka, dan khayalan-khayalan yang menutupi hati dari mengamati perkara-perkara gaib.</p>
+        </div>
+
+        <div class="verse-card">
+            <div class="verse-meta"><span class="verse-badge">Bait 4</span></div>
+            <p class="verse-arabic">فَقَدِ ﴿ابْتُلِيَ الْمُؤْمِنُوْنَ وَزُلْزِلُوْا زِلْزَالاً شَدِيْدًا﴾ ﴿وَاِذْ يَقُوْلُ اْلـمُنَافِقُوْنَ وَالَّذِيْنَ فِى قُلُوْبِهِمْ مَرَضٌ مَا وَعَدَنَا اللهُ وَرَسُوْلُهُ اِلَّا غُرُوْرًا﴾ فَثَبِّتْنَا وَانْصُرْنَا وَسَخِّرْ لَنَا هٰذَا اْلبَحْرَ كَمَا سَخَّرْتَ اْلبَحْرَ لـِمُوْسَى وَسَخَّرْتَ النَّارَ لِإِبْرَاهِيْمَ وَسَخَّرْتَ اْلجِبَالَ وَاْلحَدِيْدَ لِدَاوُدَ وَسَخَّرْتَ الرِّيْحَ وَالشَّيَاطِيْنَ وَاْلجِنَّ لِسُلَيْمَانَ وَسَخِّرْ لَنَا كُلَّ بَحْرٍ هُوَ لَكَ فِي اْلأَرْضِ وَالسَّمَاءِ وَاْلمـُلْكِ وَ اْلمـَلَكُوْتِ وَبَحْرَ الدُّنْيا وَبَحْرَ اْلآخِرَةِ وَسَخِّرْ لَنَا كُلَّ شَيْءٍ. يَا مَنْ بِيَدِهِ مَلَكُوْتُ كُلِّ شَيْءٍ <span class="end-ayah">۝٤</span></p>
+            <p class="verse-latin">Faqad(ibtuliyal-mu’minûna wa zulzilû zilzâlan syadîdan) (wa idz yaqûlul-munâfiqûna wal-ladzîna fî qulûbihim maradun mâ wa`adanâllâhu wa rasûluhu illâ ghurûran) fatsabbatnâ wanshurnâ wa sakhkhir lanâ hâdzâl-baḫra kamâ sakhkhartal-baḫra limûsa wa sakhkhartan-nâra li-ibrâhîma wa sakhkhartal-jibâla wal-ḫadîda lidâwûda wa sakhkhartar-rîha wasy-syayâthîna wal-jinna lisulaimâna wa sakhkhir lanâ kulla baḫrin Huwa laka fil-ardli was-samâ’i wal-mulki wal-malakûti wa baḫrad-dunya wa baḫral-âkhirati wa sakhkhir lanâ kulla syai’in, Yâ man biyadihi malakûtu kulli syai’(in).</p>
+            <p class="verse-indo">Sungguh orang-orang mukmin diuji, dan mereka diguncang dengan guncangan yang keras. Dan (ingatlah) ketika orang-orang munafik dan orang yang dalam hatinya ada penyakit berkata: “Allah dan Rasul-Nya tidak menjanjikan pada kita kecuali tipuan” (QS Al-Ahzab: 11–12). Maka teguhkan dan tolonglah kami, tundukkan bagi kami samudera ini sebagaimana Engkau telah menundukkan laut bagi Musa, api bagi Ibrahim, bukit-bukit dan besi bagi Dawud, serta angin, setan, dan jin bagi Sulaiman. Tundukkan bagi kami segala samudera milik-Mu baik yang ada di bumi, di langit, di kerajaan, dan alam malakut, dan tundukkan pula bagi kami laut dunia dan laut akhirat, dan tundukkan juga bagi kami segala sesuatu, wahai yang di tangan-Nya kekuasaan segala sesuatu.</p>
+        </div>
+
+        <div class="verse-card">
+            <div class="verse-meta"><span class="verse-badge">Bait 5</span></div>
+            <p class="verse-arabic">كٓـهٰيٰـعٓــصٓ (×٣) اُنْصُرْنَا فَإِنَّكَ خَيْرُ النَّاصِرِيْنَ وَافْتَحْ لَنَا فَإِنَّكَ خَيْرُ الْفَاتِحِيْنَ وَاغْفِرْ لَنَا فَإِنَّكَ خَيْرُ الْغَافِرِيْنَ وَارْحَمْنَا فَإِنَّكَ خَيْرُ الرَّاحِمِيْنَ وَارْزُقْنَا فَإِنَّكَ خَيْرُ الرَّازِقِيْنَ وَاهْدِنَا وَنَجِّنَا مِنَ اْلقَوْمِ الظَّالِمِيْنَ وَهَبْ لَنَا رِيْحًا طَيِّبَةً كَمَا هِيَ فِى عِلْمِكَ وَانْشُرْهَا عَلَيْنَا مِنْ خَزَائِنِ رَحْمَتِكَ وَاحْمِلْنَا بِهَا حَمْلَ اْلكَرَامَةِ مَعَ السَّلَامَةِ وَ الْعَافِيَةِ فِي الدِّيْنِ وَالدُّنْيَا وَاْلآخِرَةِ إِنَّكَ عَلَى كُلِّ شَيْءٍ قَدِيْرٌ <span class="end-ayah">۝٥</span></p>
+            <p class="verse-latin">Kâf, Hâ, Yâ, ‘Aîn, Shâd (3x). Unshurnâ fainnaka khairun-nâshirîna waftaḫ lanâ fainnaka Khairul-fâtiḫîna waghfir lanâ fainnaka Khairul-ghâfirîna warḫamnâ fainnaka khairur-râḫimîna warzuqnâ fainnaka khairur-râziqîna wahdinâ wanajjinâ minal-qaumidh-dhâlimîna wahab lanâ rîḫan thayyibatan kamâ hiya fî `ilmika wansyurhâ `alainâ min khazâ’ini raḫmatika waḫmilnâ bihâ ḫamlal-karâmati ma`as-salâmati wal-`âfiyati fid-dîni wad-dunya wal-âkhirati innaka `ala kulli syai`in qadîr(un).</p>
+            <p class="verse-indo">Kâf, Hâ, Yâ, ‘Aîn, Shâd (3x). Tolonglah kami karena Engkau sebaik-baik penolong, bukalah untuk kami karena Engkau sebaik-baik pembuka, ampunilah kami karena Engkau sebaik-baik pemberi ampunan, kasihanilah kami karena Engkau sebaik-baik Dzat yang mengasihi, berilah rezeki kepada kami karena Engkau sebaik-baik pemberi rezeki, berilah petunjuk kami, selamatkan kami, anugerahilah kami embusan angin yang baik sebagaimana yang ada dalam ilmu-Mu, sebarkan kepada kami khazanah-khazanah rahmat-Mu, dan angkatlah kami dengan pengangkatan kemuliaan bersama keselamatan dan kesejahteraan di dalam agama, dunia, dan akhirat, sesungguhnya Engkau Maha Berkuasa atas segala sesuatu.</p>
+        </div>
+
+        <div class="verse-card">
+            <div class="verse-meta"><span class="verse-badge">Bait 6</span></div>
+            <p class="verse-arabic">اَللّٰهُمَّ يَسِّرْلَنَا أُمُوْرَنَا مَعَ الرَّاحَةِ لِقُلُوْبِنَا وَأَبْدَانِنَا وَالسَّلَامَةِ وَالْعَافِيَةِ فِى دِيْنِنَا وَدُنْيَانَا وَكُنْ لَنَا صَاحِبًا فِى سَفَرِنَا وَخَلِيْفَةً فِى أَهْلِنَا، وَاطْمِسْ عَلَى وُجُوْهِ أَعْدَائِنَا وَامْسَخْهُمْ عَلَى مَكَانَتِهِمْ فَلَا يَسْتَطِيْعُوْنَ اْلـمُضِيَّ وَلَا الْمَجِيْئَ اِلَيْنَا <span class="end-ayah">۝٦</span></p>
+            <p class="verse-latin">Allâhumma yassir lanâ umûranâ ma`ar-râḫati liqulûbinâ wa abdâninâ was-salâmati wal-`âfiyati fi dîninâ wa dunyânâ wa kun lanâ shâḫiban fi safarinâ wakhalîfatan fî ahlinâ wathmis `ala wujûhi a`dâ’inâ wamsakh-hum `ala makânatihim falâ yastathî`ûnal-mudliyya wa lâl-mujî’a ilainâ.</p>
+            <p class="verse-indo">Ya Allah, mudahkanlah bagi kami segala urusan kami beserta tenteramnya hati dan badan kami, keselamatan dan sejahteranya agama dan dunia kami. Jadilah Engkau sebagai teman dalam perjalanan kami dan sebagai pengganti dalam mengurusi keluarga kami. Ubahlah wajah musuh-musuh kami dan bekukan mereka di tempatnya masing-masing agar tidak dapat melewati dan mendatangi tempat kami.</p>
+        </div>
+
+        <div class="verse-card">
+            <div class="verse-meta"><span class="verse-badge">Bait 7</span></div>
+            <p class="verse-arabic">وَلَوْ نَشَآءُ لَطَمَسْنَا عَلَى أَعْيُنِهِمْ فَاسْتَبَقُوْا الصِّرَاطَ فَانَّى يُبْصِرُوْنَ؛ وَلَوْنَشَآءُ لَمَسَخْنَاهُمْ عَلَى مَكَانَتِهِمْ فَمَااسْتَطَاعُوْا مُضِيًّا وَلَايَرْجِعُوْنَ يٰسۤ ۚ ، وَالْقُرْاٰنِ الْحَكِيْمِ ۙ، اِنَّكَ لَمِنَ الْمُرْسَلِيْنَ ۙ، عَلٰى صِرَاطٍ مُّسْتَقِيْمٍ ۗ، تَنْزِيْلَ الْعَزِيْزِ الرَّحِيْمِ ۙ ، لِتُنْذِرَ قَوْمًا مَّآ اُنْذِرَ اٰبَاۤؤُهُمْ فَهُمْ غٰفِلُوْنَ، لَقَدْ حَقَّ الْقَوْلُ عَلٰٓى اَكْثَرِهِمْ فَهُمْ لَا يُؤْمِنُوْنَ، اِنَّا جَعَلْنَا فِيْٓ اَعْنَاقِهِمْ اَغْلٰلًا فَهِيَ اِلَى الْاَذْقَانِ فَهُمْ مُّقْمَحُوْنَ، وَجَعَلْنَا مِنْۢ بَيْنِ اَيْدِيْهِمْ سَدًّا وَّمِنْ خَلْفِهِمْ سَدًّا فَاَغْشَيْنٰهُمْ فَهُمْ لَا يُبْصِرُوْنَ <span class="end-ayah">۝٧</span></p>
+            <p class="verse-latin">Walau nasyâ’u lathamasnâ `ala a`yunihim fastabaqush-shirâta fa’anna yubshirûn(a); walau nasyâ’u lamasakhnâhum `ala makânatihim famâstathâ`û mudliyyan wa lâ yarji`ûn(a). Yâsîn wal-qur’ânil-ḫakîm; innaka laminal-mursalîn(a); `ala shirâthin mustaqîm(in); tanzîlal-`azîzir-raḫîm(i); litundzira qauman mâ undzira âbâ’uhum fahum ghâfilûn(a); laqad ḫaqqal-qaulu `ala aktsarihim fahum lâ yu’minûn(a); innâ ja`alnâ fî a`nâqihim aghlâlan fahiya ilal-adzqâni fahum muqmaḫûn(a); wa ja`alnâ min baini aidihim saddan wa min khalfihim saddan fa’aghsyainâhum fahum lâ yubshirûn(a).</p>
+            <p class="verse-indo">Kalau Kami menghendaki niscaya Kami hapuskan penglihatan mata mereka, lalu mereka berlomba-lomba menuju ke jalan tapi bagaimana mereka dapat melihat? Dan kalau Kami menghendaki Kami ubah bentuk mereka di tempat mereka berada, maka tiadalah mereka berlalu dan tiada pula mereka dapat kembali (QS Yasin: 66–67). Yâ Sîn. Demi Al-Qur'an yang penuh hikmah. Sungguh engkau adalah seorang utusan, di atas jalan yang lurus. Yang diturunkan oleh Yang Mahaperkasa lagi Maha Penyayang, agar engkau memberi peringatan kepada suatu kaum yang nenek moyang mereka belum mendapat peringatan, karena itu mereka lalai. Sungguh telah berlaku ketentuan (Tuhan) atas kebanyakan mereka bahwa mereka tidak akan beriman. Sungguh telah Kami pasang belenggu di lehernya sampai dagunya, lalu mereka tertengadah. Dan Kami adakan di depan mereka penghalang dan di belakang mereka penghalang (pula), dan Kami tutup pandangan mereka sehingga tidak dapat melihat (QS Yasin: 1–9).</p>
+        </div>
+
+        <div class="verse-card">
+            <div class="verse-meta"><span class="verse-badge">Bait 8 (Dibaca 3x)</span></div>
+            <p class="verse-arabic">شَاهَتِ اْلوُجُوْهُ (×٣) <span class="end-ayah">۝٨</span></p>
+            <p class="verse-latin">Syâhatil-wujûhu. (3x)</p>
+            <p class="verse-indo">Seburuk-buruknya wajah-wajah (para musuh) (3x).</p>
+        </div>
+
+        <div class="verse-card">
+            <div class="verse-meta"><span class="verse-badge">Bait 9</span></div>
+            <p class="verse-arabic">وَعَنَتِ اْلوُجُوْهُ لِلْحَيِّ اْلقَيُّوْمِ. وَقَدْ خَابَ مَنْ حَمَلَ ظُلْمًا <span class="end-ayah">۝٩</span></p>
+            <p class="verse-latin">Wa`anatil-wujûhu lil-ḫayyil-qayyûmi wa qad khâba man ḫamala dhulman.</p>
+            <p class="verse-indo">Semua wajah tertunduk di hadapan Allah yang Mahahidup lagi Maha Berdiri sendiri, sungguh celaka bagi siapa yang memikul kezaliman (QS Thaha: 111).</p>
+        </div>
+
+        <div class="verse-card">
+            <div class="verse-meta"><span class="verse-badge">Bait 10</span></div>
+            <p class="verse-arabic">طٰسٓ حٰـــمٓ عٓسٓقٓ مَرَجَ اْلبَحْرَيْنِ يَلْتَقِيَانِ؛ بَيْنَهُمَا بَرْزَخٌ لَا يَبْغِيَانِ <span class="end-ayah">۝١٠</span></p>
+            <p class="verse-latin">Thâ sîn, Hâ mîm, `Ain sîn qâf, marajal-baḫraini yaltaqiyâni, bainahumâ barzakhun lâ yabghiyâni.</p>
+            <p class="verse-indo">Thâ Sîn, Hâ Mîm, ‘Ain Sîn Qâf. Dia membiarkan dua lautan mengalir yang (kemudian) keduanya bertemu. Di antara keduanya ada batas yang tidak dilampaui oleh masing-masing (QS Ar-Rahman: 19–20).</p>
+        </div>
+
+        <div class="verse-card">
+            <div class="verse-meta"><span class="verse-badge">Bait 11</span></div>
+            <p class="verse-arabic">حٰـــمٓ (×٧) حُمَّ اْلأَمْرُ وَجَاءَ النَّصْرُ، فَعَلَيْنَا لَا يُنْصَرُوْنَ <span class="end-ayah">۝١١</span></p>
+            <p class="verse-latin">Ḫâ Mîm (7x). Ḫummal-amru wa jâ’an-nashru, fa`alainâ lâ yunsharûna.</p>
+            <p class="verse-indo">Hâ Mîm (7x). Persoalan itu sudah ditetapkan dan kemenangan telah tiba, maka mereka tak akan dimenangkan atas kami.</p>
+        </div>
+
+        <div class="verse-card">
+            <div class="verse-meta"><span class="verse-badge">Bait 12</span></div>
+            <p class="verse-arabic">حٰــــمٓ تَنْزِيْلُ الْكِتَابِ مِنَ اللهِ الْعَزِيْزِ الْعَلِيْمِ؛ غَافِرِ الذَّنْبِ وَقَابِلِ التَّوْبِ شَدِيْدِ الْعِقَابِ ذِى الطَّوْلِ لَا إِلٰهَ إِلَّا هُوَ. إِلَيْهِ الْمَصِيْرُ <span class="end-ayah">۝١٢</span></p>
+            <p class="verse-latin">Ḫâmîm, tanzîlul-kitâbi minallâhil-`azîzil-`alîmi; ghâfiridz-dzanbi wa qâbilit-taubi syadîdil-`iqâbi dzith-thauli lâ ilâha illâ Huwa, ilaihil-mashîr(u).</p>
+            <p class="verse-indo">Hâ Mîm. Turunnya kitab (Al-Qur'an ini) dari Allah yang Mahaperkasa lagi Maha Mengetahui. Yang Maha Mengampuni dosa, Maha Menerima taubat, amat keras hukuman-Nya dan mempunyai karunia, tiada Tuhan selain Dia, dan hanya kepada-Nya tempat kembali (QS Al-Mukmin: 1–3).</p>
+        </div>
+
+        <div class="verse-card">
+            <div class="verse-meta"><span class="verse-badge">Bait 13</span></div>
+            <p class="verse-arabic">بِسْمِ اللهِ بَابُنَا، تَبَارَكَ حِيْطَانُنَا، يٰسٓ سَقْفُنَا، كٓهٰيٰعٓصٓ كِفَايَتُنَا، حٰمٓ عٓسٓقٓ حِمَايَتُنَا، فَسَيَكْفِيْكَهُمُ اللهُ وَهُوَ السَّمِيْعُ الْعَلِيْمُ (×٣) سِتْرُ الْعَرْشِ مَسْبُوْلٌ عَلَيْنَا وَعَيْنُ اللهِ نَاظِرَةٌ اِلَيْنَا بِحَوْلِ اللهِ لَا يُقْدَرُ عَلَيْنَا <span class="end-ayah">۝١٣</span></p>
+            <p class="verse-latin">Bismillâhi bâbunâ, tabâraka ḫîthânunâ, Yâsîn saqfunâ, kâf hâ yâ `ain shâd kifâyatunâ, ḫâmîm `ain sîn qâf ḫimâyatunâ, fasayakfîkahumullâhu wa huwas-samî`ul-`alîm(u) (3x). Sitrul-`arsyi masbûlun `alainâ wa `ainullâhi nâdhiratun ilainâ biḫaulillâhi lâ yuqdaru `alainâ.</p>
+            <p class="verse-indo">Bismillâh pintu bagi kami, Tabâraka dinding perisai kami, Yâ Sîn atap kami, Kâf Hâ Yâ ‘Ain Shâd kecukupan kami, Hâ Mîm, ‘Ain Sîn Qâf penjagaan kami. Maka Allah akan memelihara engkau dari mereka, dan Dia Maha Mendengar lagi Maha Mengetahui (3x). Tabir penutup Arasy dipersiapkan untuk kami, dan pandangan Allah memandang pada kami. Dengan daya kekuatan Allah, kami tak terkalahkan.</p>
+        </div>
+
+        <div class="verse-card">
+            <div class="verse-meta"><span class="verse-badge">Bait 14</span></div>
+            <p class="verse-arabic">وَاللهُ مِنْ وَرَائِهِمْ مُحِيْطٌ. بَلْ هُوَ قُرْآنٌ مَجِيْدٌ. فِى لَوْحٍ مَحْفُوْظٍ فَاللهُ خَيْرٌ حَافِظًا وَهُوَ اَرْحَمُ الرَّاحِمِيْنَ (×٣) <span class="end-ayah">۝١٤</span></p>
+            <p class="verse-latin">Wallâhu min warâ’ihim muḫîth(un). Bal huwa qur’ânun majîd(un). Fî lauḫin maḫfûdh(in). Fallâhu khairun ḫâfidhan wa huwa arḫamur-râḫimîn(a) (3x).</p>
+            <p class="verse-indo">Allah mengepung mereka dari belakang mereka (sehingga tidak dapat lolos). Bahkan yang didustakan itu adalah Al-Qur'an yang mulia. Yang (tersimpan) dalam (tempat) yang terjaga (Lauh Mahfuzh) (QS Al-Buruj: 20–22). Maka Allah adalah penjaga yang terbaik dan Dia Maha Penyayang di antara yang penyayang (3x) (QS Yusuf: 64).</p>
+        </div>
+
+        <div class="verse-card">
+            <div class="verse-meta"><span class="verse-badge">Bait 15</span></div>
+            <p class="verse-arabic">إِنَّ وَلِيِّيَ اللهُ الَّذِيْ نَزَّلَ الْكِتَابَ وَهُوَ يَتَوَلَّى الصَّالِحِيْنَ (×٣) حَسْبِيَ اللهُ لَا إِلٰهَ إِلَّا هُوَعَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيْمِ (×٣) بِسْمِ اللهِ الَّذِيْ لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي اْلأَرْضِ وَلَا فِى السَّمَآءِ وَهُوَ السَّمِيْعُ الْعَلِيْمُ (×٣) <span class="end-ayah">۝١٥</span></p>
+            <p class="verse-latin">Inna waliyyiyallâhul-ladzi nazzalal-kitâba wa huwa yatawallash-shâliḫîn(a) (3x). Ḫasbiyallâhu lâ ilâha illâ huwa `alaihi tawakkaltu wa huwa rabbul-`arsyil-`adhîm(i) (3x). Bismillâhil-ladzî lâ yadlurru ma`asmihi syai’un fil-ardli wa lâ fis-samâ’i wa huwas-samî`ul-`alîm(u) (3x).</p>
+            <p class="verse-indo">Sungguh pelindungku adalah Allah yang menurunkan kitab (Al-Qur'an). Dia melindungi orang-orang yang saleh (3x) (QS Al-A’raf: 196). Cukup Allah bagiku, tiada Tuhan selain Dia, kepada-Nya aku bertawakal. Dialah Tuhan pemilik Arasy yang Agung (3x) (QS At-Taubah: 129). Dengan nama Allah, yang bersama nama-Nya tiada sesuatu akan membawa keburukan baik di bumi maupun di langit dan Ia Maha Mendengar lagi Maha Mengetahui (3x).</p>
+        </div>
+
+        <div class="verse-card">
+            <div class="verse-meta"><span class="verse-badge">Bait 16 (Dibaca 3x)</span></div>
+            <p class="verse-arabic">أَعُوْذُ بِكَلِمَاتِ اللهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ (×٣) <span class="end-ayah">۝١٦</span></p>
+            <p class="verse-latin">A`ûdzu bikalimâtillâhit-tâmmâti min syarri mâ khalaq(a) (3x).</p>
+            <p class="verse-indo">Aku berlindung dengan kalimat-kalimat Allah yang sempurna dari keburukan makhluk yang diciptakan oleh Allah (3x).</p>
+        </div>
+
+        <div class="verse-card">
+            <div class="verse-meta"><span class="verse-badge">Bait 17 (Dibaca 3x)</span></div>
+            <p class="verse-arabic">وَلَاحَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ الْعَلِيِّ الْعَظِيْمِ (×٣) <span class="end-ayah">۝١٧</span></p>
+            <p class="verse-latin">Wa lâ ḫaula wa lâ quwwata illâ billâhil-`aliyyil-`adhîm(i) (3x).</p>
+            <p class="verse-indo">Tidak ada kekuatan menjalankan ketaatan dan tidak ada daya upaya menghindari kemaksiatan kecuali dengan pertolongan Allah yang Mahatinggi lagi Mahaagung (3x).</p>
+        </div>
+
+        <div class="verse-card">
+            <div class="verse-meta"><span class="verse-badge">Bait 18</span></div>
+            <p class="verse-arabic">وَصَلَّى اللهُ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى اٰلِهِ وَصَحْبِهِ وَسَلَّمَ <span class="end-ayah">۝١٨</span></p>
+            <p class="verse-latin">Wa shallallâhu `ala sayyidinâ Muḫammadin wa `ala âlihi wa shaḫbihi wasallam(a).</p>
+            <p class="verse-indo">Semoga Allah melimpahkan rahmat dan keselamatan kepada junjungan kita Nabi Muhammad beserta keluarga dan para sahabatnya.</p>
+        </div>
+    </section>
+
+    <div class="section-spacer"></div>
+
+    <!-- ========================================== -->
+    <!-- 4. HIZIB BARQI                             -->
+    <!-- ========================================== -->
+    <section id="barqi">
+        <div class="hizib-header">
+            <div class="arab-title">حِزْبُ الْبَرْقِ</div>
+            <h1>Hizib Barqi</h1>
+            <p>Wirid Penolak Bala & Kewibawaan</p>
+        </div>
+
+        <div class="basmalah-box">
+            <span>بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</span>
+        </div>
+
+        <div class="verse-card">
+            <div class="verse-meta"><span class="verse-badge">Bait 1 (Syahadat)</span></div>
+            <p class="verse-arabic">أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُوْلُ اللهِ <span class="end-ayah">۝١</span></p>
+            <p class="verse-latin">Asyhadu an lâ ilâha illallâhu, wa asyhadu anna Muḫammadar rasûlullâh.</p>
+            <p class="verse-indo">Aku bersaksi bahwa tidak ada Tuhan melainkan Allah. Dan aku bersaksi bahwa Nabi Muhammad adalah utusan Allah.</p>
+        </div>
+
+        <div class="verse-card">
+            <div class="verse-meta"><span class="verse-badge">Bait 2</span></div>
+            <p class="verse-arabic">نَرُدُّ بِكَ الْأَعْدَاءَ مِنْ كُلِّ وِجْهَةٍ ۞ وَبِالْاِسْمِ نَرْمِيْهِمْ مِنَ الْبُعْدِ بِالشَّتَاتِ <span class="end-ayah">۝٢</span></p>
+            <p class="verse-latin">Naruddu bikal-a`dâ’a min kulli wijhatin, wa bil-ismi narmîhim minal-bu`di bisy-syatât.</p>
+            <p class="verse-indo">Dengan-Mu kami menolak musuh-musuh dari segala arah. Dengan nama Allah kami melempari mereka dari jauh dengan keceraiberaian.</p>
+        </div>
+
+        <div class="verse-card">
+            <div class="verse-meta"><span class="verse-badge">Bait 3</span></div>
+            <p class="verse-arabic">فَأَنْتَ رَجَائِيْ يَا إِلٰهِيْ وَسَيِّدِيْ ۞ فَفَرِّقْ لَمِيْمَ الْجَيْشِ إِنْ رَامَ بِيْ غَلَتْ <span class="end-ayah">۝٣</span></p>
+            <p class="verse-latin">Fa anta rajâ’î yâ ilâhî wa sayyidî, fa farriq lamîmal-jaisyi in râma bî ghalat.</p>
+            <p class="verse-indo">Engkau adalah tempat aku berharap, Ya Tuhanku dan Tuanku, maka cerai-beraikanlah persatuan tentara (musuh), bila mereka bermaksud jahat kepadaku.</p>
+        </div>
+    </section>
+
+</div>
+
+</body>
+</html>
